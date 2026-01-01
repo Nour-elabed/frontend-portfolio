@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* ===============================
+   THEME CONFIG (TAILWIND v4)
+   CSS-FIRST — NO JS CONFIG
+================================ */
+@theme {
+  /* ---------- COLORS ---------- */
+  --color-background: hsl(40 33% 98%);
+  --color-foreground: hsl(30 10% 15%);
+
+  --color-card: hsl(40 25% 96%);
+  --color-card-foreground: hsl(30 10% 15%);
+
+  --color-popover: hsl(40 33% 98%);
+  --color-popover-foreground: hsl(30 10% 15%);
+
+  --color-primary: hsl(25 30% 25%);
+  --color-primary-foreground: hsl(40 33% 98%);
+
+  --color-secondary: hsl(35 25% 90%);
+  --color-secondary-foreground: hsl(30 10% 20%);
+
+  --color-muted: hsl(35 20% 93%);
+  --color-muted-foreground: hsl(30 10% 45%);
+
+  --color-accent: hsl(30 35% 85%);
+  --color-accent-foreground: hsl(25 30% 20%);
+
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  --color-border: hsl(35 20% 88%);
+  --color-input: hsl(35 20% 88%);
+  --color-ring: hsl(25 30% 25%);
+
+  /* Custom palette */
+  --color-cream: hsl(40 33% 98%);
+  --color-sand: hsl(35 25% 90%);
+  --color-espresso: hsl(25 30% 25%);
+  --color-charcoal: hsl(30 10% 15%);
+  --color-warm-gray: hsl(30 10% 45%);
+
+  /* ---------- FONTS ---------- */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+
+  /* ---------- RADIUS ---------- */
+  --radius-lg: 0.75rem;
+  --radius-md: calc(0.75rem - 2px);
+  --radius-sm: calc(0.75rem - 4px);
+
+  /* ---------- SHADOWS ---------- */
+  --shadow-sm: 0 2px 8px -2px hsl(30 10% 15% / 0.06);
+  --shadow-md: 0 8px 24px -6px hsl(30 10% 15% / 0.08);
+  --shadow-lg: 0 16px 48px -12px hsl(30 10% 15% / 0.12);
+  --shadow-card: 0 4px 20px -4px hsl(30 10% 15% / 0.06);
+  --shadow-hover: 0 12px 32px -8px hsl(30 10% 15% / 0.14);
+
+  /* ---------- CONTAINER ---------- */
+  --container-padding: 1.5rem;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+
+  /* ---------- ANIMATIONS ---------- */
+  --animate-fade-up: fade-up 0.5s ease-out forwards;
+  --animate-fade-in: fade-in 0.3s ease-out forwards;
+  --animate-slide-in: slide-in 0.4s ease-out forwards;
+}
+
+/* ===============================
+   DARK MODE (CLASS BASED)
+================================ */
+.dark {
+  --color-background: hsl(30 15% 8%);
+  --color-foreground: hsl(40 20% 95%);
+
+  --color-card: hsl(30 12% 12%);
+  --color-card-foreground: hsl(40 20% 95%);
+
+  --color-primary: hsl(35 30% 75%);
+  --color-primary-foreground: hsl(30 15% 8%);
+
+  --color-secondary: hsl(30 12% 18%);
+  --color-muted: hsl(30 12% 18%);
+  --color-border: hsl(30 12% 20%);
+  --color-input: hsl(30 12% 20%);
+  --color-ring: hsl(35 30% 75%);
+}
+
+/* ===============================
+   BASE STYLES
+================================ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+/* ===============================
+   UTILITIES
+================================ */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      hsl(40 33% 98%),
+      hsl(35 25% 94%)
+    );
+  }
+
+  .gradient-card {
+    background: linear-gradient(
+      180deg,
+      hsl(40 25% 97%),
+      hsl(35 20% 95%)
+    );
+  }
+
+  .gradient-accent {
+    background: linear-gradient(
+      135deg,
+      hsl(35 25% 90%),
+      hsl(30 35% 85%)
+    );
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+/* ===============================
+   KEYFRAMES
+================================ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
